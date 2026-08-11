@@ -1,7 +1,4 @@
-.PHONY: bootstrap format analyze test check run
-
-bootstrap:
-	./scripts/bootstrap.sh
+.PHONY: format analyze test check run
 
 format:
 	dart format lib test

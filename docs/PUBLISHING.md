@@ -7,7 +7,7 @@ This guide assumes the public repository will be named `aegis-mesh`.
 Install Flutter stable 3.44.x and run:
 
 ```bash
-./scripts/bootstrap.sh
+flutter pub get
 dart format lib test
 flutter analyze --fatal-infos
 flutter test
@@ -50,7 +50,7 @@ git branch -M main
 ### Commit 1 — application foundation
 
 ```bash
-git add pubspec.yaml analysis_options.yaml .gitignore Makefile scripts lib
+git add pubspec.yaml analysis_options.yaml .gitignore Makefile lib android ios web macos windows linux
 git commit -m "feat: establish AEGIS Mesh application foundation"
 ```
 
@@ -109,7 +109,7 @@ git push -u origin main
 
 Open **Actions → CI** and confirm that formatting, `flutter analyze`, and `flutter test` pass.
 
-If bootstrap-generated platform files expose an SDK-specific issue locally, fix that in a new commit rather than rewriting the initial history.
+If a platform-specific issue appears locally or in CI, fix it in a new commit rather than rewriting the existing history.
 
 ## 6. Create v1.0.0
 

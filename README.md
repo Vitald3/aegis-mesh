@@ -10,7 +10,7 @@
   [![Flutter](https://img.shields.io/badge/Flutter-3.44.7-02569B?logo=flutter&logoColor=white)](https://flutter.dev/)
   [![Dart](https://img.shields.io/badge/Dart-3.x-0175C2?logo=dart&logoColor=white)](https://dart.dev/)
   [![Architecture](https://img.shields.io/badge/architecture-feature--first%20clean-111827)](docs/ARCHITECTURE.md)
-  [![Tests](https://img.shields.io/badge/tests-unit-16A34A)](test/)
+  [![CI](https://github.com/Vitald3/aegis-mesh/actions/workflows/ci.yml/badge.svg)](https://github.com/Vitald3/aegis-mesh/actions/workflows/ci.yml)
   [![License](https://img.shields.io/badge/license-Apache--2.0-6B7280)](LICENSE)
 
   [Architecture](docs/ARCHITECTURE.md) · [Engineering notes](docs/ENGINEERING_NOTES.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
@@ -195,19 +195,19 @@ The next infrastructure step is not "add an HTTP client". It is to define synchr
 - Dart version bundled with that Flutter release
 - Git
 
-This repository keeps generated platform runners out of the source tree. Bootstrap the platform shell once after cloning:
+Platform runners for Android, iOS, web, macOS, Windows, and Linux are versioned in the repository, so no regeneration step is required after cloning:
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Vitald3/aegis-mesh.git
 cd aegis-mesh
-./scripts/bootstrap.sh
+flutter pub get
 flutter run
 ```
 
-Or use the Makefile:
+Or use the Makefile after resolving dependencies:
 
 ```bash
-make bootstrap
+make check
 make run
 ```
 
@@ -232,7 +232,7 @@ git tag -a v1.0.0 -m "AEGIS Mesh v1.0.0"
 git push origin v1.0.0
 ```
 
-The release workflow builds the Android artifact and creates or updates the matching GitHub Release.
+The release workflow builds the Android artifact from the committed Android runner and creates or updates the matching GitHub Release.
 
 ## Roadmap
 
