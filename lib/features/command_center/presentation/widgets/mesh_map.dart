@@ -4,9 +4,14 @@ import '../../../../core/theme/aegis_theme.dart';
 import '../../domain/entities/incident.dart';
 
 class MeshMap extends StatelessWidget {
-  const MeshMap({required this.incidents, super.key});
+  const MeshMap({
+    required this.incidents,
+    this.onIncidentTap,
+    super.key,
+  });
 
   final List<Incident> incidents;
+  final ValueChanged<Incident>? onIncidentTap;
 
   @override
   Widget build(BuildContext context) {
@@ -19,27 +24,53 @@ class MeshMap extends StatelessWidget {
             color: const Color(0xFF0A1513),
             border: Border.all(color: AegisColors.border),
           ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              CustomPaint(painter: _TopologyPainter(incidents)),
-              const Positioned(
-                left: 16,
-                top: 16,
-                child: _MapBadge(
-                  icon: Icons.sensors_rounded,
-                  label: 'LIVE MESH',
-                ),
-              ),
-              const Positioned(
-                right: 16,
-                bottom: 16,
-                child: _MapBadge(
-                  icon: Icons.offline_bolt_outlined,
-                  label: 'OFFLINE READY',
-                ),
-              ),
-            ],
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  CustomPaint(painter: _TopologyPainter(incidents)),
+                  const Positioned(
+                    left: 16,
+                    top: 16,
+                    child: _MapBadge(
+                      icon: Icons.sensors_rounded,
+                      label: 'LIVE MESH',
+                    ),
+                  ),
+                  const Positioned(
+                    right: 16,
+                    bottom: 16,
+                    child: _MapBadge(
+                      icon: Icons.offline_bolt_outlined,
+                      label: 'OFFLINE READY',
+                    ),
+                  ),
+                  if (onIncidentTap != null)
+                    for (final incident in incidents)
+                      Positioned(
+                        left:
+                            constraints.maxWidth * incident.latitudeFactor - 22,
+                        top: constraints.maxHeight * incident.longitudeFactor -
+                            22,
+                        width: 44,
+                        height: 44,
+                        child: Semantics(
+                          button: true,
+                          label: 'Open ${incident.title}',
+                          child: Tooltip(
+                            message: '${incident.id} • ${incident.title}',
+                            child: InkResponse(
+                              radius: 22,
+                              onTap: () => onIncidentTap!(incident),
+                              child: const SizedBox.expand(),
+                            ),
+                          ),
+                        ),
+                      ),
+                ],
+              );
+            },
           ),
         ),
       ),

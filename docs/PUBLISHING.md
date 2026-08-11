@@ -133,3 +133,68 @@ The `release.yml` workflow builds an Android APK and creates or updates the matc
 ## 8. Do not do this
 
 Avoid backdating commits, inventing contributors, fake issue traffic, fake stars, fake production users, or claims that persistence/synchronization are already implemented. Strong architecture is more credible when the scope boundary is explicit.
+
+## 9. Release, record, publish, feature — exact launch sequence
+
+### 9.1 Publish the first GitHub Release and APK
+
+Only tag the release after the `CI` workflow on `main` is green.
+
+```bash
+git status
+git pull --ff-only
+flutter test
+flutter analyze --fatal-infos
+git tag -a v1.0.0 -m "AEGIS Mesh v1.0.0"
+git push origin v1.0.0
+```
+
+Then open **GitHub → aegis-mesh → Actions → Release Android**. The workflow must complete successfully. It creates the release APK and publishes/updates the GitHub Release for the tag.
+
+Verify all of the following before sharing the release:
+
+- the release is named `AEGIS Mesh v1.0.0`;
+- the tag is `v1.0.0`;
+- an asset named `AEGIS-Mesh-v1.0.0.apk` is attached;
+- the release notes accurately describe the current scope;
+- the APK downloads successfully;
+- ideally, install the APK on an Android device/emulator and smoke-test launch, incident navigation, refresh, filters, incident actions, and directive staging.
+
+If the release workflow fails, fix the issue in a normal commit, push `main`, confirm CI is green, then either re-run the failed release job or recreate the tag only if the release/tag has not been publicly consumed.
+
+### 9.2 Record the launch video
+
+Use an Android emulator, iOS Simulator, or a physical device. Record vertically at the native app aspect ratio. Keep the final clip around 15–30 seconds and avoid long pauses.
+
+Recommended sequence:
+
+1. show the AEGIS entry screen for ~2 seconds;
+2. launch the Command Center;
+3. tap a topology incident node;
+4. return and tap the critical metric to demonstrate filtering;
+5. tap the sync control so the visible snapshot timestamp changes;
+6. open an incident;
+7. open the incident action menu and acknowledge it;
+8. queue a field directive and show the session queue result.
+
+Do not show terminal windows, IDE chrome, debug banners, personal notifications, tokens, local paths, or unrelated desktop content in the final edit.
+
+### 9.3 Publish LinkedIn Post #1
+
+Open `docs/LINKEDIN_POSTS.md`, use the first launch post, and replace `[GitHub URL]` with the final repository URL. Attach the screen recording as the primary media. Put the repository link in the post body unless you deliberately want to test link placement separately.
+
+Before publishing, verify that the repository is public, the README renders correctly, CI is green, and the Release page contains the APK.
+
+After publishing, keep the post URL; it can itself be added to Featured alongside the repository.
+
+### 9.4 Add AEGIS Mesh to LinkedIn Featured
+
+On your LinkedIn profile, add the repository as a Featured link and use a concise title such as:
+
+> AEGIS Mesh — Offline-first Flutter Architecture
+
+Recommended description:
+
+> Crisis-intelligence client exploring clean architectural boundaries, deterministic offline behavior, interactive operational UI, testing, CI, and release automation in Flutter.
+
+Also feature the launch post after it is published. The repository demonstrates the work; the post provides the narrative and video.

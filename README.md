@@ -151,21 +151,23 @@ lib/
         └── presentation/
 
 test/
-└── features/command_center/ # Use-case, controller and adapter tests
+├── app_smoke_test.dart       # Boot/navigation smoke coverage
+└── features/                 # Controller, repository and interaction tests
 ```
 
 ## Current capabilities
 
 | Area | Current implementation |
 | --- | --- |
-| Operational picture | Incident list, critical count, responder and mesh-node metrics |
-| Incident intelligence | Severity, affected population, assigned units, link quality, decision timeline |
+| Operational picture | Incident list, critical filter, responder/mesh detail sheets, visible refresh state |
+| Incident intelligence | Severity, affected population, assigned units, link quality, decision timeline, acknowledgement and copy actions |
 | Data access | Domain-owned repository contract with deterministic local adapter |
 | Cache semantics | Cache-first load + explicit refresh |
 | Failure handling | Typed `Result<T>` boundary and refresh failure state that can retain stale data |
-| Visualization | Custom-painted mesh/topology surface |
+| Visualization | Custom-painted mesh/topology surface with tappable incident nodes |
 | Dependency assembly | Explicit composition root through `AppScope` |
-| Verification | Unit tests for use-case routing, state transitions, cache and clock behavior |
+| Local command staging | Field directives can be queued in-session with an explicit non-durable boundary |
+| Verification | Unit tests plus application smoke and incident-interaction widget coverage |
 
 ## Offline-first evolution
 

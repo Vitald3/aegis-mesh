@@ -25,5 +25,8 @@ All notable changes to this project are documented here. The project follows Sem
 - sealed `Result<T>` success/failure transport;
 - immutable outward command-center state;
 - tests for use-case routing, controller failure behavior, cache identity, and injected time;
+- application smoke coverage and incident interaction widget tests;
+- tappable topology incidents, metric drill-downs, visible refresh feedback, and operator-session details;
+- incident acknowledgement/copy actions and session-only field-directive staging;
 - architecture ADRs, contribution guide, issue forms, pull-request template, CI, and tagged release workflow.
 
