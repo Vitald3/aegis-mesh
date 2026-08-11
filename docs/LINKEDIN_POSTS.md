@@ -1,6 +1,6 @@
 # LinkedIn launch series
 
-Replace `[GitHub URL]` with the public repository URL after publishing. Use an actual screen recording or device screenshots with the launch post.
+Replace `https://github.com/Vitald3/aegis-mesh` with the public repository URL after publishing. Use an actual screen recording or device screenshots with the launch post.
 
 ## Post 1 — Launch
 
