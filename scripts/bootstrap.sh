@@ -7,10 +7,12 @@ if ! command -v flutter >/dev/null 2>&1; then
 fi
 
 flutter create \
+  --empty \
   --platforms=android,ios,web,macos,windows,linux \
   --project-name aegis_mesh \
   --org dev.aegismesh \
   .
+
 flutter pub get
 
 echo "AEGIS Mesh platform runners are ready."
