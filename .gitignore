@@ -1,0 +1,16 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Platform
+.DS_Store
