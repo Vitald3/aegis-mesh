@@ -206,6 +206,7 @@ class _CommandCenterPageState extends State<CommandCenterPage> {
 
     return Scaffold(
       body: SafeArea(
+        bottom: false,
         child: AnimatedBuilder(
           animation: controller,
           builder: (context, _) {

@@ -17,61 +17,59 @@ class MeshMap extends StatelessWidget {
   Widget build(BuildContext context) {
     return AspectRatio(
       aspectRatio: 1.42,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: const Color(0xFF0A1513),
-            border: Border.all(color: AegisColors.border),
-          ),
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  CustomPaint(painter: _TopologyPainter(incidents)),
-                  const Positioned(
-                    left: 16,
-                    top: 16,
-                    child: _MapBadge(
-                      icon: Icons.sensors_rounded,
-                      label: 'LIVE MESH',
-                    ),
+      child: Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFF0A1513),
+          border: Border.all(color: AegisColors.border),
+          borderRadius: BorderRadius.circular(28),
+        ),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                CustomPaint(painter: _TopologyPainter(incidents)),
+                const Positioned(
+                  left: 16,
+                  top: 16,
+                  child: _MapBadge(
+                    icon: Icons.sensors_rounded,
+                    label: 'LIVE MESH',
                   ),
-                  const Positioned(
-                    right: 16,
-                    bottom: 16,
-                    child: _MapBadge(
-                      icon: Icons.offline_bolt_outlined,
-                      label: 'OFFLINE READY',
-                    ),
+                ),
+                const Positioned(
+                  right: 16,
+                  bottom: 16,
+                  child: _MapBadge(
+                    icon: Icons.offline_bolt_outlined,
+                    label: 'OFFLINE READY',
                   ),
-                  if (onIncidentTap != null)
-                    for (final incident in incidents)
-                      Positioned(
-                        left:
-                            constraints.maxWidth * incident.latitudeFactor - 22,
-                        top: constraints.maxHeight * incident.longitudeFactor -
-                            22,
-                        width: 44,
-                        height: 44,
-                        child: Semantics(
-                          button: true,
-                          label: 'Open ${incident.title}',
-                          child: Tooltip(
-                            message: '${incident.id} • ${incident.title}',
-                            child: InkResponse(
-                              radius: 22,
-                              onTap: () => onIncidentTap!(incident),
-                              child: const SizedBox.expand(),
-                            ),
+                ),
+                if (onIncidentTap != null)
+                  for (final incident in incidents)
+                    Positioned(
+                      left:
+                      constraints.maxWidth * incident.latitudeFactor - 22,
+                      top: constraints.maxHeight * incident.longitudeFactor -
+                          22,
+                      width: 44,
+                      height: 44,
+                      child: Semantics(
+                        button: true,
+                        label: 'Open ${incident.title}',
+                        child: Tooltip(
+                          message: '${incident.id} • ${incident.title}',
+                          child: InkResponse(
+                            radius: 22,
+                            onTap: () => onIncidentTap!(incident),
+                            child: const SizedBox.expand(),
                           ),
                         ),
                       ),
-                ],
-              );
-            },
-          ),
+                    ),
+              ],
+            );
+          },
         ),
       ),
     );
