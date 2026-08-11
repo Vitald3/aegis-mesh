@@ -48,10 +48,9 @@ class MeshMap extends StatelessWidget {
                 if (onIncidentTap != null)
                   for (final incident in incidents)
                     Positioned(
-                      left:
-                      constraints.maxWidth * incident.latitudeFactor - 22,
-                      top: constraints.maxHeight * incident.longitudeFactor -
-                          22,
+                      left: constraints.maxWidth * incident.latitudeFactor - 22,
+                      top:
+                          constraints.maxHeight * incident.longitudeFactor - 22,
                       width: 44,
                       height: 44,
                       child: Semantics(
