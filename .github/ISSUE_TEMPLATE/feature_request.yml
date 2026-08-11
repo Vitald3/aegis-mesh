@@ -1,0 +1,29 @@
+name: Design proposal
+description: Propose a product or architectural change
+title: "proposal: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user, operational, or engineering problem should be solved?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior and the boundary it affects.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What other approaches did you consider and why are they weaker?
+  - type: textarea
+    id: architecture
+    attributes:
+      label: Architectural impact
+      description: Note changes to domain contracts, persistence, synchronization, security, or presentation state.
